@@ -94,9 +94,9 @@ export class NoteworthyProjects {
                                     </a>
                                 </div>
                                 <div class="item__inner-top--links">
-                                    <a href="${item.link.mainLink ? item.link.mainLink : '#'}" target="_blank" rel="noopener noreferrer" aria-label="Folder">
+                                    <a href="${item.mainLink ? item.mainLink : '#'}" target="_blank" rel="noopener noreferrer" aria-label="Folder">
                                         <svg class="ide__social--item icon item__inner-top--links-icon">
-                                            <use xlink:href="img/sprites.svg#icon-${item.link.linkIcon}"></use>
+                                            <use xlink:href="img/sprites.svg#icon-${item.linkIcon}"></use>
                                         </svg>
                                     </a>
                                 </div>

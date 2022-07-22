@@ -143,10 +143,8 @@ export const listProjects = [
 	{
 		id: 0,
 		icon: "folder",
-		link: {
-			linkIcon: "external-link",
-			mainLink: "https://github.com/ThriledLokki983/node-farm",
-		},
+		linkIcon: "external-link",
+		mainLink: "https://github.com/ThriledLokki983/node-farm",
 		topic: "Node Farm.",
 		desc: "This is the start of intro to Nodejs where. This simple app makes a very good use of how data is retrieved and displayed on the webpage.",
 		languages: ["Javascript", "GitHub API", "Sass"],
@@ -155,10 +153,8 @@ export const listProjects = [
 	{
 		id: 1,
 		icon: "folder",
-		link: {
-			linkIcon: "external-link",
-			mainLink: "https://github.com/ThriledLokki983/RecipeApp",
-		},
+		linkIcon: "external-link",
+		mainLink: "https://github.com/ThriledLokki983/RecipeApp",
 		topic: "Natours App.",
 		desc: "Mastered the implementation of fetching data from an external server (Mongo-db).",
 		languages: ["Javascript", "GitHub API", "Sass"],
