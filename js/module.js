@@ -15,7 +15,7 @@ export class Project {
             if (item.id < dat) {
                 const html = `
                 <div class="${item.className}">
-                
+
                     <div class="${item.className}-content">
                         <div class="${item.className}-label">
                         ${item.label}
@@ -44,7 +44,7 @@ export class Project {
                         </ul>
                     </div>
                 </div>
-            
+
                 <div class="${item.className}-img">
                     <img srcset="img/${item.photo}-small.webp 600w, img/${
                     item.photo
@@ -95,7 +95,7 @@ export class NoteworthyProjects {
                                 </div>
                                 <div class="item__inner-top--links">
                                     <a href="${
-                                        item.link.maniLink
+                                        item.link.mainLink
                                     }" target="_blank" rel="noopener noreferrer" aria-label="Folder">
                                         <svg class="ide__social--item icon item__inner-top--links-icon">
                                             <use xlink:href="img/sprites.svg#icon-${
