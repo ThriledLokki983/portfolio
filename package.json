@@ -1,24 +1,29 @@
 {
-	"name": "my_portfolio",
-	"version": "1.0.0",
-	"description": "My own portfolio to market myself as a web developer",
-	"main": "index.js",
-	"scripts": {
-		"watch:sass": "node-sass sass/main.scss css/style.css -w",
-		"dev-server": "live-server --browser=firefox",
-		"start": "npm-run-all --parallel dev-server watch:sass",
-		"compile:sass": "node-sass sass/main.scss css/style.comp.css",
-		"prefix:css": "postcss --use autoprefixer -b 'last 10 versions' css/style.comp.css -o css/style.prefix.css",
-		"compress:css": "node-sass css/style.prefix.css css/style.css --output-style compressed",
-		"build:css": "npm-run-all compile:sass prefix:css compress:css"
-	},
-	"author": "Gideon",
-	"license": "ISC",
-	"devDependencies": {
-		"autoprefixer": "^7.1.4",
-		"concat": "^1.0.3",
-		"node-sass": "^4.5.3",
-		"npm-run-all": "^4.1.1",
-		"postcss-cli": "^4.1.1"
-	}
+  "name": "portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --port=3003",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.37",
+    "@types/react-dom": "^18.2.15",
+    "@typescript-eslint/eslint-plugin": "^6.10.0",
+    "@typescript-eslint/parser": "^6.10.0",
+    "@vitejs/plugin-react": "^4.2.0",
+    "eslint": "^8.53.0",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.4",
+    "typescript": "^5.2.2",
+    "vite": "^5.0.0"
+  }
 }
