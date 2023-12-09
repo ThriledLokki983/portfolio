@@ -1,6 +1,5 @@
-# @format
 ----
 deployment:
   tasks:
     - export DEPLOYPATH=/home4/nimohgid/public_html/
-    - /bin/cp index.html $DEPLOYPATH
+    - /bin/cp -R public $DEPLOYPATH
