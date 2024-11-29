@@ -1,0 +1,45 @@
+.navigation {
+	block-size: 80px; inline-size: 100dvw; margin-inline: auto;
+
+	> section#header {
+		inline-size: min(100dvw, 1840px); margin-inline: auto; block-size: inherit;
+		display: flex; justify-content: space-between; align-items: center;
+
+		> .logo {
+			display: flex; align-items: center;
+
+			> a {
+				display: flex; align-items: center;
+				inline-size: 4rem; block-size: 4.5rem;
+
+					> svg {
+						inline-size: 100%; block-size: 100%;
+
+						fill: var(--brand); stroke: var(--brand);
+						paint-order: stroke; stroke-linecap: round; stroke-linejoin: round;
+					}
+			}
+		}
+
+		> .nav {
+			display: flex;
+		}
+
+		nav > .nav__list {
+			margin: 0; padding: 0; display: flex; list-style: none;
+		}
+
+		nav > .nav__list > .nav__item > .nav__link {
+			display: flex; color: var(--text-2); font-size: 1.75rem; text-decoration: none;
+			padding: 0.5rem 1rem;
+		}
+		nav > .nav__list > .nav__item {
+			list-style: none;
+
+			span {
+				margin-right: 0.5rem; color: var(--brand); font-family: var(--font-robo-mono);
+				font-size: 1.25rem; display: flex; align-items: center;
+			}
+		}
+	}
+}

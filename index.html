@@ -12,12 +12,13 @@
     <title>Gideon Nimoh</title><link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   </head>
   <body>
-    <div id="app"></div>
     <script type="module" src="/src/main.ts"></script>
+    <header class="navigation rad-shadow">
+      <section id="header"></section>
+    </header>
 
-
-    <main>
-      <header>
+    <main id="main">
+      <div class="header">
         <h3>Scheme</h3>
         <form id="theme-switcher">
           <div>
@@ -49,7 +50,7 @@
             <label for="navy">Navy</label>
           </div>
         </form>
-      </header>
+      </div>
       <section>
         <div class="surface-samples">
           <div class="icon-container">
@@ -85,5 +86,7 @@
         </div>
       </section>
     </main>
+
+    <footer id="footer"></footer>
   </body>
 </html>

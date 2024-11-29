@@ -2,6 +2,8 @@
 @import "https://unpkg.com/open-props";
 
 html {
+  --green: #64ffda;
+
 	/* light */
 	--brand-light: var(--orange-6);
 	--text-1-light: var(--gray-8);
@@ -32,7 +34,7 @@ html {
 	--surface-2-dim: var(--gray-7);
 	--surface-3-dim: var(--gray-6);
 	--surface-4-dim: var(--gray-5);
-	--surface-shadow-dim: var(--gray-9-hsl);
+	--surface-shadow-dim: 200deg 100% 5%;
 	--shadow-strength-dim: 20%;
 
 	/* grape */
@@ -43,7 +45,7 @@ html {
 	--surface-2-grape: var(--purple-1);
 	--surface-3-grape: var(--purple-2);
 	--surface-4-grape: var(--purple-3);
-	--surface-shadow-grape: var(--purple-12-hsl);
+	--surface-shadow-grape: 220deg 100% 5%;
 	--shadow-strength-grape: 2%;
 
 	/* choco */
@@ -58,14 +60,14 @@ html {
 	--shadow-strength-choco: 50%;
 
 	/* Navy */
-	--brand-navy: var(--navy-9);
+	--brand-navy: var(--green);
 	--text-1-navy: var(--navy-1);
 	--text-2-navy: var(--navy-2);
 	--surface-1-navy: var(--navy-12);
 	--surface-2-navy: var(--navy-11);
 	--surface-3-navy: var(--navy-10);
 	--surface-4-navy: var(--navy-9);
-  --surface-shadow-navy: var(--navy-12-hsl);
+  --surface-shadow-navy: 220deg 100% 5%;
   --shadow-strength-navy: 50%;
 }
 
@@ -184,28 +186,25 @@ html {
 	--shadow-strength: var(--shadow-strength-navy);
 }
 html {
-  block-size: 100%;
-  background-color: var(--surface-1);
-  color: var(--text-1);
-  accent-color: var(--brand);
+  block-size: 100%; font-size: 62.5%; font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background-color: var(--surface-2); color: var(--text-1); accent-color: var(--brand);
 }
 
 body {
-  min-block-size: 100%;
-  font-family: system-ui, sans-serif;
-  padding: var(--size-6);
-  display: grid;
-  place-content: center;
-  gap: var(--size-6);
+  min-block-size: 100dvh; inline-size: 100dvw;
+  margin-inline: auto; display: flex; flex-direction: column;
+  overflow: hidden; margin-block: 0;
+}
+
+header,
+main,
+footer {
+  inline-size: min(100dvw, 1840px); margin-inline: auto;
 }
 
 main {
-  display: flex;
-  flex-flow: row wrap;
-  align-items: center;
-  align-content: center;
-  justify-content: center;
-  gap: var(--size-10);
+  display: flex; flex-flow: row wrap; align-items: center; flex: 1;
+  align-content: center; justify-content: center; gap: var(--size-10);
 }
 
 section {
@@ -223,7 +222,7 @@ p {
   line-height: var(--font-lineheight-3);
 }
 
-header {
+.header {
   display: inline-grid;
   gap: var(--size-3);
 }
@@ -338,8 +337,7 @@ form {
   display: flex; place-content: center; place-items: center;
 
   > svg {
-    inline-size: 80%;
-    block-size: 80%;
+    inline-size: 80%; block-size: 80%;
 
     fill: var(--surface-4);
     stroke: var(--brand);

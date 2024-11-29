@@ -1,7 +1,11 @@
+
 a {
-  font-weight: 500;
-  color: #646cff;
   text-decoration: inherit;
+
+  &:visited,
+  &:link {
+    text-decoration: none; color: var(--text-2);
+}
 }
 
 a:hover {

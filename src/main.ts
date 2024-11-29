@@ -1,9 +1,11 @@
 import './styles/base.scss';
-import typescriptLogo from './typescript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.ts'
+import { headerContent } from './components/header.ts';
+import Renderer from './components/utils.ts';
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = ``
+const renderer = new Renderer();
+
+// document.querySelector<HTMLDivElement>('#app')!.innerHTML = ``;
+renderer.render('header', headerContent);
 
 const switcher = document.querySelector('#theme-switcher')
 const doc = document.firstElementChild
@@ -18,7 +20,3 @@ const setTheme = (theme: string) => {
     doc.setAttribute('color-scheme', theme)
   }
 }
-
-
-
-setupCounter(document.querySelector<HTMLButtonElement>('#counter')!)
