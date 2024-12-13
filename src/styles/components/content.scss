@@ -1,0 +1,84 @@
+.content {
+	inline-size: 100%;
+}
+
+section#nav {
+	grid-column: nav-start; block-size: 100%; inline-size: var(--breakout-size);
+	position: sticky; inset: 0 auto auto 0; z-index: 1; height: 100dvh;
+
+	> nav {
+		display: flex; place-content: flex-start; place-items: center;
+		block-size: inherit; inline-size: inherit;
+	}
+}
+
+#intro.content {
+	display: flex; place-content: center; place-items: center;
+	inline-size: min(65%, 1440px); margin-inline: auto; padding-block: 10rem 0;
+
+	> * {
+		inline-size: 100%;
+	}
+
+	.intro__btn-set {
+		display: flex; gap: 2rem; margin-top: 2.5rem;
+
+		> button {
+			font-size: 1.8rem; padding: 1.5rem 2.5rem;
+			cursor: pointer; font-family: "Roboto Mono", "Roboto";
+			border: 1px solid var(--brand); align-self: start;
+			transition: all 0.6s; font-weight: 400; border-radius: 8px;
+			background-color: var(--surface-2);
+
+			&:hover {
+				transform: scale(0.9);
+			}
+
+			> a {
+				color: var(--brand); text-decoration: none;
+			}
+		}
+	}
+}
+
+.theme {
+	inline-size: 100%; place-content: center; place-items: center;
+	display: flex; gap: 3rem; align-items: flex-start;
+
+	> section {
+		min-inline-size: 50rem;
+	}
+}
+
+.intro#home {
+	display: flex; place-content: center; place-items: center;
+
+	> h1 {
+		font-size: clamp(2rem, 4.25vw, 7rem); font-family: var(--font-roboto-mono); font-weight: 200;
+
+		overflow: hidden;  border-right: .05em solid var(--brand); white-space: nowrap;
+		margin: 0 auto;  letter-spacing: .1em;
+		animation: typing 5s steps(20, end), blink-caret .95s step-end infinite;
+
+		> small {
+			margin-inline-start: -2rem; font-weight: 600;
+		}
+	}
+}
+
+
+/* The typing effect */
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: var(--brand) }
+}
+
+.nav {
+	position: absolute; left: 0;
+}
