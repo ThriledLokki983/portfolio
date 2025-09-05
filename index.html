@@ -34,7 +34,7 @@
     <style>
       /* Critical CSS for immediate rendering - optimized for FCP */
       *{box-sizing:border-box;margin:0;padding:0}
-      body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.5;background:#fff;color:#343a40;overflow-x:hidden}
+      body{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.5;background: var(--surface-1);color:#343a40;overflow-x:hidden}
       
       /* Critical layout styles */
       .navigation{position:sticky;top:0;z-index:5;height:100px;width:100%;border-top:4px solid #ff922b}
@@ -75,7 +75,9 @@
       <nav id="nav" role="navigation" aria-label="Page sections navigation"></nav>
       <div class="main-content" id="main-content">
         <section id="home" class="content" role="region" aria-labelledby="home-heading"></section>
-        <section id="projects" class="content" role="region" aria-labelledby="projects-heading"></section>
+        <section id="projects" class="content" role="region" aria-labelledby="projects-heading">
+          <h1 id="projects-heading">Projects</h1>
+        </section>
         <section id="experience" class="content" role="region" aria-labelledby="experience-heading"></section>
         <section id="about" class="content" role="region" aria-labelledby="about-heading"></section>
         <section id="contact" class="content" role="region" aria-labelledby="contact-heading"></section>

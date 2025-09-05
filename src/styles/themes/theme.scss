@@ -9,6 +9,7 @@ html {
   --content-padding: 24px;
   --header-size: 100px;
   --breakout-size: calc((var(--breakout-max-width) - var(--content-max-width) ) / 2);
+  $slate: #8892b0;
 
 	/* light */
 	--brand-light: var(--orange-6);
@@ -307,9 +308,7 @@ main section.content {
   min-height: 100vh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  display: flex; 
-  place-content: center; 
-  place-items: center;
+  display: flex; justify-content: center; align-items: center;
   border-radius: 4px;
 }
 
@@ -318,9 +317,9 @@ h1 {
 }
 
 p {
-  max-inline-size: var(--size-content-1);
-  font-size: var(--font-size-4);
-  line-height: var(--font-lineheight-3);
+  // max-inline-size: var(--size-content-1);
+  // font-size: var(--font-size-4);
+  // line-height: var(--font-lineheight-3);
 }
 
 .header {

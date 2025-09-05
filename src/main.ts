@@ -5,6 +5,8 @@ import { introContent } from './components/home.ts';
 import { navigation } from './components/navigation.ts';
 import Renderer from './components/utils.ts';
 
+import { PROJECTS_DATA } from './data/projects.ts';
+
 // Initialize renderer
 const renderer = new Renderer();
 
@@ -51,7 +53,7 @@ const loadNonCriticalContent = async () => {
   ]);
 
   // Render non-critical content
-  renderer.render('projects', projectsPage());
+  renderer.render('projects', projectsPage(PROJECTS_DATA));
   renderer.render('experience', experiencePage());
   renderer.render('about', aboutPage());
   renderer.render('contact', contactPage());

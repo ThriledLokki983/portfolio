@@ -18,6 +18,20 @@
 
 .content {
 	inline-size: 100%;
+
+	// ******************************************* //
+
+	> h1 {
+		// writing-mode: sideways-lr;
+		// position: absolute;
+		// inset: auto 0 auto auto;
+
+		font-weight: 600; letter-spacing: 2px;
+		font-size: 5rem; color: var(--text-2);
+	}
+
+	// ******************************************* //
+
 }
 
 nav#nav {
@@ -25,8 +39,8 @@ nav#nav {
 	position: sticky; inset: 0 auto auto 0; z-index: 1; height: 100dvh;
 
 	> nav {
-		display: flex; justify-content: center; align-items: center;
-		block-size: inherit; inline-size: inherit;
+		display: flex; justify-content: flex-end; align-items: center;
+		block-size: inherit; inline-size: inherit; padding-inline-end: 1rem;
 	}
 }
 
@@ -77,7 +91,10 @@ nav#nav {
 	display: flex; place-content: center; place-items: center;
 
 	> h1 {
-		font-size: clamp(2rem, 4.25vw, 7rem); font-family: var(--font-roboto-mono); font-weight: 200;
+		font-family: var(--font-dosis); font-weight: 400;
+		font-size: clamp(2.125rem, 3.464vw + 1.229rem, 7.5rem);
+		line-height: clamp(4.688rem, 3.349vw + 3.821rem, 6.5rem);
+		color: var(--text-2); transform: translateY(-10rem);
 
 		overflow: hidden;  border-right: .05em solid var(--brand); white-space: nowrap;
 		margin: 0 auto;  letter-spacing: .1em;
@@ -85,10 +102,6 @@ nav#nav {
 
 		> small {
 			margin-inline-start: -2rem; font-weight: 600;
-		}
-
-		@media (max-width: 768px) {
-			transform: translateY(-10rem);
 		}
 	}
 
@@ -112,19 +125,31 @@ nav#nav {
 	position: absolute; left: 0;
 }
 
+#projects {
+	display: flex; flex-flow: column wrap;
+	position: relative;
+
+
+}
+
 
 #home {
-	background-color: var(--gray-1);
+	position: relative;
+	// background-color: var(--gray-0);
 }
 #projects {
-	background-color: var(--gray-2);
+	position: relative;
+	// background-color: var(--gray-2);
 }
 #experience {
-	background-color: var(--gray-3);
+	position: relative;
+	// background-color: var(--gray-3);
 }
 #about {
-	background-color: var(--gray-4);
+	position: relative;
+	// background-color: var(--gray-4);
 }
 #contact {
-	background-color: var(--gray-5);
+	position: relative;
+	// background-color: var(--gray-5);
 }
