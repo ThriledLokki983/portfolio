@@ -1,8 +1,26 @@
+// Skip link for accessibility
+.skip-link {
+	position: absolute;
+	top: -40px;
+	left: 6px;
+	background: var(--brand);
+	color: var(--surface-1);
+	padding: 8px;
+	text-decoration: none;
+	border-radius: 4px;
+	z-index: 1000;
+	font-weight: bold;
+	
+	&:focus {
+		top: 6px;
+	}
+}
+
 .content {
 	inline-size: 100%;
 }
 
-section#nav {
+nav#nav {
 	grid-column: nav-start; block-size: 100%; inline-size: var(--breakout-size);
 	position: sticky; inset: 0 auto auto 0; z-index: 1; height: 100dvh;
 
@@ -23,19 +41,24 @@ section#nav {
 	.intro__btn-set {
 		display: flex; gap: 2rem; margin-top: 2.5rem;
 
-		> button {
+		> a.intro__btn {
+			display: inline-block;
 			font-size: 1.8rem; padding: 1.5rem 2.5rem;
 			cursor: pointer; font-family: "Roboto Mono", "Roboto";
 			border: 1px solid var(--brand); align-self: start;
 			transition: all 0.6s; font-weight: 400; border-radius: 8px;
 			background-color: var(--surface-2);
+			color: var(--brand); text-decoration: none;
 
 			&:hover {
 				transform: scale(0.9);
+				background-color: var(--brand);
+				color: var(--surface-1);
 			}
 
-			> a {
-				color: var(--brand); text-decoration: none;
+			&:focus {
+				outline: 2px solid var(--brand);
+				outline-offset: 2px;
 			}
 		}
 	}
@@ -63,11 +86,13 @@ section#nav {
 		> small {
 			margin-inline-start: -2rem; font-weight: 600;
 		}
+
+		@media (max-width: 768px) {
+			transform: translateY(-10rem);
+		}
 	}
 
-	@media (max-width: 768px) {
-		// transform: translateY(-10rem);
-	}
+	
 }
 
 
@@ -87,18 +112,19 @@ section#nav {
 	position: absolute; left: 0;
 }
 
-// #home {
-// 	background-color: var(--gray-7);
-// }
-// #projects {
-// 	background-color: var(--gray-8);
-// }
-// #experience {
-// 	background-color: var(--orange-7);
-// }
-// #about {
-// 	background-color: var(--choco-12);
-// }
-// #contact {
-// 	background-color: var(--navy-12);
-// }
+
+#home {
+	background-color: var(--gray-1);
+}
+#projects {
+	background-color: var(--gray-2);
+}
+#experience {
+	background-color: var(--gray-3);
+}
+#about {
+	background-color: var(--gray-4);
+}
+#contact {
+	background-color: var(--gray-5);
+}

@@ -265,6 +265,7 @@ main {
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
       height: 100vh;
+      // margin-block-start: calc(var(--header-size) + 3rem);
       
       /* Hide scrollbar for webkit browsers */
       &::-webkit-scrollbar {
@@ -289,7 +290,7 @@ main {
     grid-template-columns: 1fr;
     inline-size: 100dvw;
 
-    > section#nav {
+    > nav#nav {
       display: none;
     }
 
@@ -309,6 +310,7 @@ main section.content {
   display: flex; 
   place-content: center; 
   place-items: center;
+  border-radius: 4px;
 }
 
 h1 {

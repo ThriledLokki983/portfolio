@@ -47,7 +47,14 @@ const links = ['About', 'Experience', 'Projects', 'Contact'];
 `
 
 export const headerContent = `
-	<div class="logo"><a href="#"><span>gdn.</span></a></div>
-	<nav class="resume"><button>Resume</button><span></span></nav>
-
+	<div class="logo">
+		<a></a>
+		<a href="#home" aria-label="Gideon Nimoh - Go to home page">
+			<span>gdn.</span>
+		</a>
+	</div>
+	<nav class="resume">
+		<a href="#" download="gideon-nimoh-resume.pdf" aria-label="Download resume as PDF">Resume</a>
+		<span aria-hidden="true"></span>
+	</nav>
 `;

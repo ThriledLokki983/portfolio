@@ -20,7 +20,11 @@ const setPreference = () => {
 
 const reflectPreference = () => {
   document.firstElementChild?.setAttribute('color-scheme', theme.value || '');
-  document.querySelector('#theme-toggle')?.setAttribute('aria-label', theme.value || '');
+  const themeToggle = document.querySelector('#theme-toggle');
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-label', `Current theme: ${theme.value}. Click to cycle to next theme.`);
+    themeToggle.setAttribute('title', `Current theme: ${theme.value}. Click to cycle themes.`);
+  }
 };
 
 const theme = {

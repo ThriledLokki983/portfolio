@@ -1,6 +1,6 @@
 export const experiencePage = () => {
 	const experienceContent = `
-			<h1>Experience</h1>
+			<h1 id="experience-heading">Experience</h1>
 	`;
 
 	return experienceContent;
