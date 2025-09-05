@@ -20,11 +20,11 @@ renderer.renderWithEvent('nav', navigation(), 'click', (e: Event) => {
     const links = document.querySelectorAll('.nav__link');
     links.forEach(link => link.setAttribute('aria-selected', 'false'));
     target.setAttribute('aria-selected', 'true');
-    const id = target.getAttribute('id') as string || '';
-    const element = document.querySelector(`#${id}`);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+    // const id = target.getAttribute('id') as string || '';
+    // const element = document.querySelector(`#${id}`);
+    // if (element) {
+    //   element.scrollIntoView({ behavior: 'smooth' });
+    // }
   }
 });
 renderer.render('projects', projectsPage());

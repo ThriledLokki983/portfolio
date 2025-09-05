@@ -1,12 +1,13 @@
 .navigation {
-		grid-column: breakout; position: sticky; top: 0; z-index: 5;
-		block-size: var(--header-size); inline-size: 100%; margin-inline: auto;
-		border-block-start: 2px solid var(--brand); border-radius: 1px;
+	grid-column: full-width-start / full-width-end; position: sticky; top: 0; z-index: 5;
+	block-size: var(--header-size); inline-size: 100%; margin-inline: auto;
+	border-block-start: 4px solid var(--brand); border-radius: 1px;
 
 	> section#header {
+		width: 100%; max-inline-size: calc(var(--breakout-max-width) - 30rem); margin-inline: auto;
 		grid-column: content;
 		display: flex; justify-content: space-between; align-items: center;
-		padding-inline: 5rem; padding-block-start: 1rem;
+		padding-block-start: 2rem;
 
 
 		> nav.resume {
@@ -110,6 +111,16 @@
 				}
 			}
 		}
+
+		@media (max-width: 768px) {
+			padding-block: 0;
+			max-inline-size: 100%; //? Something is wrong here - fix it
+		}
+	}
+
+	@media (max-width: 768px) {
+		block-size: auto; inline-size: 100dvw;
+		padding: 1rem; margin: 0;
 	}
 }
 

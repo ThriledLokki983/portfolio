@@ -7,7 +7,7 @@ section#nav {
 	position: sticky; inset: 0 auto auto 0; z-index: 1; height: 100dvh;
 
 	> nav {
-		display: flex; place-content: flex-start; place-items: center;
+		display: flex; justify-content: center; align-items: center;
 		block-size: inherit; inline-size: inherit;
 	}
 }
@@ -64,6 +64,10 @@ section#nav {
 			margin-inline-start: -2rem; font-weight: 600;
 		}
 	}
+
+	@media (max-width: 768px) {
+		// transform: translateY(-10rem);
+	}
 }
 
 
@@ -82,3 +86,19 @@ section#nav {
 .nav {
 	position: absolute; left: 0;
 }
+
+// #home {
+// 	background-color: var(--gray-7);
+// }
+// #projects {
+// 	background-color: var(--gray-8);
+// }
+// #experience {
+// 	background-color: var(--orange-7);
+// }
+// #about {
+// 	background-color: var(--choco-12);
+// }
+// #contact {
+// 	background-color: var(--navy-12);
+// }
