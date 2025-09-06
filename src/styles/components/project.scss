@@ -21,8 +21,8 @@
         margin: 50px auto;
 
         @media only screen and (max-width:786px) {
-            // @include mobile-layout;
-            // height: auto;
+            @include mixins.mobile-layout;
+            height: auto;
         }
 
         & span {
@@ -76,10 +76,10 @@ img {
             @media screen and (max-width:786px) {
                 height: 95%;
             }
-            // @include tablet {
-            //     grid-column: 1 / -1;
-            //     opacity: 0.25;
-            // }
+            @include mixins.tablet {
+                grid-column: 1 / -1;
+                opacity: 0.25;
+            }
 
             &:before {
                 @include mixins.before-effect;
@@ -106,7 +106,7 @@ img {
 
         &-container {
             @media only screen and (max-width:786px) {
-                // @include mobile-layout;
+                @include mixins.mobile-layout;
             }
 
             & h2 {
@@ -122,9 +122,9 @@ img {
             display: flex;
             justify-content: flex-end;
 
-            // @include tablet {
-            //     justify-content: flex-start;
-            // }
+            @include mixins.tablet {
+                justify-content: flex-start;
+            }
         }
 
         &-title {
@@ -136,9 +136,9 @@ img {
 
             display: flex;
             justify-content: flex-end;
-            // @include tablet {
-            //     justify-content: flex-start;
-            // }
+            @include mixins.tablet {
+                justify-content: flex-start;
+            }
         }
 
         &-links {
@@ -162,10 +162,10 @@ img {
                 font-weight: 300;
                 text-align: justify;
 
-                // @include tablet {
-                //     background-color: transparent;
-                //     padding: 20px;
-                // }
+                @include mixins.tablet {
+                    background-color: transparent;
+                    padding: 20px;
+                }
             }
 
             ul {
@@ -173,9 +173,9 @@ img {
                 margin-top: 20px;
                 justify-content: flex-end;
 
-                // @include tablet {
-                //     justify-content: flex-start;
-                // }
+                @include mixins.tablet {
+                    justify-content: flex-start;
+                }
 
                 li {
                     @include mixins.ul-style;
@@ -188,10 +188,10 @@ img {
             grid-column: 7 / 13;
             grid-row: 1 / -1;
 
-            // @include tablet {
-            //     grid-column: 1 / -1;
-            //     padding: 2rem;
-            // }
+            @include mixins.tablet {
+                grid-column: 1 / -1;
+                padding: 2rem;
+            }
         }
 
         @media screen and (max-width: 786px) {
@@ -214,17 +214,17 @@ img {
             @media screen and (max-width: 786px) {
                 height: 95%;
             }
-                // @include tablet {
-                //     grid-column: 1 / -1;
-                //     opacity: 0.25;
-            // }
+                @include mixins.tablet {
+                    grid-column: 1 / -1;
+                    opacity: 0.25;
+                }
 
             &:before {
                 @include mixins.before-effect;
             }
 
             img {
-                       border-radius: 4px;
+                border-radius: 4px;
                 position: relative;
                 mix-blend-mode: multiply;
                 filter: grayscale(100%) contrast(1);
@@ -280,10 +280,10 @@ img {
                 border-radius: 4px;
 
 
-                // @include tablet {
-                //     background-color: transparent;
-                //     padding: 20px;
-                // }
+                @include mixins.tablet {
+                    background-color: transparent;
+                    padding: 20px;
+                }
             }
 
             ul {
@@ -303,10 +303,10 @@ img {
         &-content {
             @include mixins.project-content;
 
-            // @include tablet {
-            //     grid-column: 1 / -1;
-            //     padding: 2rem;
-            // }
+            @include mixins.tablet {
+                grid-column: 1 / -1;
+                padding: 2rem;
+            }
         }
 
         @media screen and (max-width: 786px) {
@@ -316,7 +316,7 @@ img {
 
     &-container {
         @media only screen and (max-width:786px) {
-            // @include mobile-layout;
+            @include mixins.mobile-layout;
             margin-top: 40rem;
         }
     }
@@ -325,6 +325,11 @@ img {
 
 ul[data-project-lists] {
     inline-size: 70%; margin-inline: auto;
+
+    @media (max-width: 786px) {
+        inline-size: 90%;
+        margin-block-start: 2rem;
+    }
 }
 
 .icon {

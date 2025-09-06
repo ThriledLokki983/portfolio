@@ -35,7 +35,7 @@ const renderCriticalContent = () => {
   // Render navigation
   const navSection = document.getElementById('nav');
   if (navSection) {
-    navSection.innerHTML = navigation();
+    navSection.innerHTML = navigation(true); // Pass true to indicate this is the projects page
   }
 
   // Render all projects
@@ -89,17 +89,22 @@ const initializeInteractions = () => {
   // Initialize theme toggle
   initializeThemeToggle();
   
-  // Add any specific interactions for the projects page here
-  console.log('Projects page loaded successfully');
-  
-  // Initialize navigation active states if needed
-  const currentPath = window.location.pathname;
-  if (currentPath.includes('projects')) {
-    const projectsNavLink = document.querySelector('[href="#projects"]');
-    if (projectsNavLink) {
-      projectsNavLink.setAttribute('aria-selected', 'true');
-    }
+  // Set projects navigation as active since we're on the projects page
+  const projectsNavLink = document.querySelector('a[href="/#projects"]');
+  if (projectsNavLink) {
+    // Remove active state from all nav links
+    const allNavLinks = document.querySelectorAll('.nav__link');
+    allNavLinks.forEach(link => {
+      link.setAttribute('aria-selected', 'false');
+      link.removeAttribute('aria-current');
+    });
+    
+    // Set projects link as active
+    projectsNavLink.setAttribute('aria-selected', 'true');
+    projectsNavLink.setAttribute('aria-current', 'page');
   }
+  
+  console.log('Projects page loaded successfully');
 };
 
 // Initialize after DOM is ready

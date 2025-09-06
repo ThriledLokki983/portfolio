@@ -158,3 +158,9 @@
     mix-blend-mode: screen;
     border-radius: 2px;
 }
+
+h1.projects-heading {
+    @media (max-width: 786px) {
+        font-size: 3rem;
+    }
+}

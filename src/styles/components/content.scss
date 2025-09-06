@@ -145,6 +145,17 @@ nav#nav {
 	justify-content: space-between;
 	padding-block-start: calc(var(--header-size) + 2rem);
 	// background-color: var(--gray-2);
+
+	@media (max-width: 786px) {
+		padding-block-start: 0;
+	}
+
+	> h1 {
+		@media (max-width: 786px) {
+			font-size: 3rem;
+			margin-block-end: 3rem;
+		}
+	}
 }
 #projects.section.projects-page {
 	padding-block-start: 0;

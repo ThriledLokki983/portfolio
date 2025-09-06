@@ -176,19 +176,47 @@ const initializeApp = async () => {
   const idleCallback = (window as any).requestIdleCallback || ((cb: Function) => setTimeout(cb, 1));
   idleCallback(() => {
     loadNonCriticalContent();
+    
+    // 6. Handle hash navigation after content is loaded
+    handleHashNavigation();
   }, { timeout: 100 });
   
-  // Ensure home section is visible
-  const homeSection = document.querySelector('#home');
-  if (homeSection) {
-    homeSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+  // Ensure home section is visible (only if no hash is present)
+  if (!window.location.hash) {
+    const homeSection = document.querySelector('#home');
+    if (homeSection) {
+      homeSection.scrollIntoView({ behavior: 'auto', block: 'start' });
+    }
+    
+    // Force update navigation state after a short delay
+    setTimeout(() => {
+      updateActiveNavigation('home');
+    }, 50);
   }
-  
-  // Force update navigation state after a short delay
-  setTimeout(() => {
-    updateActiveNavigation('home');
-  }, 50);
 };
+
+// Handle hash navigation (for links from projects page)
+const handleHashNavigation = () => {
+  const hash = window.location.hash;
+  if (hash) {
+    const targetId = hash.substring(1); // Remove the # symbol
+    const targetSection = document.querySelector(`#${targetId}`);
+    
+    if (targetSection) {
+      // Small delay to ensure content is rendered
+      setTimeout(() => {
+        targetSection.scrollIntoView({ 
+          behavior: 'smooth', 
+          block: 'start' 
+        });
+        updateActiveNavigation(targetId);
+      }, 300);
+    }
+  }
+};
+
+// Listen for hash changes (when user uses browser back/forward)
+window.addEventListener('hashchange', handleHashNavigation);
 
 // Start initialization immediately - don't wait for DOM
 initializeApp();
