@@ -64,11 +64,36 @@ export const projectModule = (project: Project) => {
 
 
 export const projectsPage = (projects: Project[]) => {
+	// Show only first 2 projects on the main page
+	const featuredProjects = projects.slice(0, 2);
+	
 	const projectsContent = `
-		<h1 id="projects-heading">Projects</h1>
+		<h1 id="projects-heading">Featured Projects</h1>
 		<ul data-project-lists class="projects">
+			${featuredProjects.map(project => projectModule(project)).join('')}
+		</ul>
+		<div class="projects-cta">
+			<a href="/projects.html" class="projects-view-all-btn" aria-label="View all projects">
+				<span>View More</span>
+			</a>
+		</div>
+	`;
+
+	return projectsContent;
+};
+
+// Full projects page (for the dedicated projects page)
+export const allProjectsPage = (projects: Project[]) => {
+	const projectsContent = `
+		<h1 id="projects-heading">All Projects</h1>
+		<ul data-project-lists class="projects projects--full">
 			${projects.map(project => projectModule(project)).join('')}
 		</ul>
+		<div class="projects-cta">
+			<a href="/" class="projects-view-all-btn" aria-label="Back to home">
+				<span>← Back to Home</span>
+			</a>
+		</div>
 	`;
 
 	return projectsContent;

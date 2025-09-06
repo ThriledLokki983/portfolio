@@ -126,7 +126,7 @@ nav#nav {
 }
 
 #projects {
-	display: flex; flex-flow: column wrap;
+	display: flex; flex-flow: column nowrap;
 	position: relative;
 
 
@@ -135,11 +135,28 @@ nav#nav {
 
 #home {
 	position: relative;
+	
 	// background-color: var(--gray-0);
 }
 #projects {
 	position: relative;
+	min-block-size: calc(100dvh - var(--header-size));
+	block-size: calc(100dvh - var(--header-size));
+	justify-content: space-between;
+	padding-block-start: calc(var(--header-size) + 2rem);
 	// background-color: var(--gray-2);
+}
+#projects.section.projects-page {
+	padding-block-start: 0;
+
+	> ul {
+		inline-size: 100%;
+
+		> li {
+			max-inline-size: 90%;
+			margin-block-end: 12rem;
+		}
+	}
 }
 #experience {
 	position: relative;

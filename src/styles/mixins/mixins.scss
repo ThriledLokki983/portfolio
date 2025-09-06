@@ -1,11 +1,12 @@
 @mixin section-layout {
     width: 70%;
     max-width: 100%;
-    min-height: 90vh;
+    min-height: auto;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
+    row-gap: 5rem;
 
    
 }

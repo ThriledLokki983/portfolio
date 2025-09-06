@@ -58,14 +58,15 @@ img {
 .project {
     &__right {
         @include mixins.project-alignment;
-        // margin-bottom: 15rem;
+        margin-bottom: 5rem;
 
         &-img {
-            // @include photo-effect;
-            border-radius: 2px;
+            @include mixins.photo-effect;
+            border-radius: 4px;
             grid-column: 1 / 8;
             grid-row: 1 / -1;
             box-shadow: 0 10px 6px -6px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(#8892b0, 0.1);
 
             &:hover {
                 background: none;
@@ -85,7 +86,7 @@ img {
             }
 
             img {
-                border-radius: 2px;
+                border-radius: 4px;
                 position: relative;
                 mix-blend-mode: multiply;
                 filter: grayscale(100%) contrast(1);
@@ -114,8 +115,8 @@ img {
         }
 
         &-label {
-            color: #64ffda;
-            font-family: var(--font-robo-mono);
+            color: var(--brand);
+            font-family: var(--font-robo);
             font-size: 1.2rem;
 
             display: flex;
@@ -128,10 +129,10 @@ img {
 
         &-title {
             font-size: 3rem;
-            margin: 1rem 0 1rem;
+            margin: 0.5rem 0 0.5rem;
             padding: 0;
-            font-family: var(--font-robo-mono);
-            color: #eee;
+            font-family: var(--font-robo);
+            color: var(--text-1);
 
             display: flex;
             justify-content: flex-end;
@@ -154,8 +155,9 @@ img {
             p {
                 border: 1px solid rgba(#8892b0, 0.1);
                 background-color: var(--surface-4);
+                color: var(--text-2);
                 padding: 20px 25px;
-                box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.3);
+                box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.1);
                 border-radius: 0.3rem;
                 font-weight: 300;
                 text-align: justify;
@@ -199,7 +201,7 @@ img {
 
     &__left {
         @include mixins.project-alignment;
-        // margin-bottom: 15rem;
+        margin-bottom: 5rem;
 
         &-img {
             @include mixins.photo-effect;
@@ -249,7 +251,7 @@ img {
 
         &-title {
             font-size: 3rem;
-            margin: 1rem 0 1rem;
+            margin: 0.5rem 0 0.5rem;
             padding: 0;
             font-family: var(--font-robo);
             color: var(--text-1);
@@ -271,7 +273,7 @@ img {
                 background-color: var(--surface-4);
                 color: var(--text-2);
                 padding: 20px 25px;
-                box-shadow: var(--shadow-dark);
+                box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.1);
                 border-radius: 0.3rem;
                 font-weight: 300;
                 text-align: justify;
@@ -327,4 +329,103 @@ ul[data-project-lists] {
 
 .icon {
     inline-size: 2rem; block-size: 2rem; cursor: pointer;
+    fill: var(--text-1);
+    transition: fill 0.2s ease-in;
+
+     &:hover {
+        fill: var(--brand);
+     }
+}
+
+// Projects CTA Button
+.projects-cta {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+
+    > a {
+        background-color: var(--brand);
+        padding: var(--size-4) var(--size-8);
+        border-radius: var(--size-2);
+        display: flex;
+        align-items: center;
+        color: var(--surface-1);
+        font-size: 1.6rem;
+        font-weight: 500;
+    }
+}
+
+.projects-view-all-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    background: transparent;
+    border: 2px solid var(--brand);
+    color: var(--brand);
+    text-decoration: none;
+    font-family: var(--font-robo);
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 0.25rem;
+    transition: all 0.3s ease;
+    
+    &:hover,
+    &:focus {
+        background: var(--brand);
+        color: var(--surface-1);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    
+    &:focus {
+        outline: 2px solid var(--brand);
+        outline-offset: 2px;
+    }
+    
+    .icon {
+        transition: transform 0.3s ease;
+    }
+    
+    &:hover .icon {
+        transform: translateX(4px);
+    }
+}
+
+// Full projects page styling
+.projects--full {
+    width: 100%;
+    max-width: none;
+    min-height: auto;
+    display: block;
+    
+    .project__left,
+    .project__right {
+        margin-bottom: 4rem;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+        
+        @media only screen and (max-width: 786px) {
+            margin-bottom: 3rem;
+        }
+    }
+    
+    // Remove scroll snapping styles for full page
+    & {
+        scroll-snap-align: none;
+    }
+}
+
+// Projects page container
+.projects-page {
+    h1 {
+        margin-bottom: 3rem;
+        text-align: left;
+        
+        @media only screen and (max-width: 786px) {
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+    }
 }

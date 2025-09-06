@@ -12,6 +12,10 @@ export default defineConfig(({ mode }) => ({
     minify: 'terser',
     cssMinify: true,
     rollupOptions: {
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        projects: path.resolve(__dirname, 'projects.html')
+      },
       output: {
         manualChunks: {
           // Separate vendor chunks for better caching
