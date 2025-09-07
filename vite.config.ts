@@ -14,7 +14,8 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       input: {
         main: path.resolve(__dirname, 'index.html'),
-        projects: path.resolve(__dirname, 'projects.html')
+        projects: path.resolve(__dirname, 'projects.html'),
+        resume: path.resolve(__dirname, 'resume.html')
       },
       output: {
         manualChunks: {

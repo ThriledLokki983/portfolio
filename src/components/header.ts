@@ -54,7 +54,7 @@ export const headerContent = `
 		</a>
 	</div>
 	<nav class="resume">
-		<a href="#" download="gideon-nimoh-resume.pdf" aria-label="Download resume as PDF">Resume</a>
+		<a href="/resume.html" aria-label="View resume page">Resume</a>
 		<span aria-hidden="true"></span>
 	</nav>
 `;
