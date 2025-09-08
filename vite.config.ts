@@ -15,8 +15,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         projects: path.resolve(__dirname, 'projects.html'),
-        resume: path.resolve(__dirname, 'resume.html'),
-        maintenance: path.resolve(__dirname, 'maintenance.html')
+        resume: path.resolve(__dirname, 'resume.html')
       },
       output: {
         manualChunks: {
