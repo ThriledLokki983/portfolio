@@ -1,0 +1,181 @@
+// Maintenance page specific styles
+.maintenance-container {
+    display: flex; flex-flow: column;
+  text-align: center;
+  max-inline-size: 600px;
+  padding: 2rem;
+  margin: 0 auto;
+  
+  @media (max-inline-size: 768px) {
+    padding: 1rem;
+  }
+}
+
+.maintenance-icon {
+  inline-size: 5rem;
+  block-size: 5rem;
+  margin: 0 auto 2rem;
+  background: var(--brand);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+  
+  svg {
+    inline-size: 3rem;
+    block-size: 3rem;
+    color: var(--surface-1);
+  }
+}
+
+.maintenance-title {
+  font-family: var(--font-robo-mono);
+  font-size: clamp(2rem, 4vw + 1rem, 4rem);
+  font-weight: 300;
+  margin-bottom: 1rem;
+  color: var(--text-1);
+  letter-spacing: -0.02em;
+}
+
+.maintenance-subtitle {
+  font-size: 1.5rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  color: var(--brand);
+}
+
+.maintenance-description {
+  font-size: 1.5rem;
+  color: var(--text-2);
+  margin-bottom: 2rem;
+  line-block-size: 1.7;
+  
+  strong {
+    color: var(--text-1);
+  }
+}
+
+.maintenance-progress {
+  background: var(--surface-2);
+  border-radius: 10px;
+  block-size: 8px;
+  margin: 2rem 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.maintenance-progress-bar {
+  block-size: 100%;
+  background: linear-gradient(90deg, var(--brand), var(--surface-4));
+  border-radius: 10px;
+  animation: progressAnimation 3s ease-in-out infinite;
+}
+
+.maintenance-contact {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--surface-2);
+//   border-radius: 12px;
+  border-left: 4px solid var(--brand);
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+  text-align: left;
+  
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text-1);
+  }
+  
+  p {
+    color: var(--text-2);
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+  
+  a {
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+    transition: opacity 0.3s ease;
+    
+    &:hover,
+    &:focus {
+      opacity: 0.8;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Animations
+@keyframes progressAnimation {
+  0% {
+    inline-size: 20%;
+    transform: translateX(-100%);
+  }
+  50% {
+    inline-size: 60%;
+    transform: translateX(50%);
+  }
+  100% {
+    inline-size: 20%;
+    transform: translateX(300%);
+  }
+}
+
+// Enhanced theme toggle for maintenance page
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  background: var(--surface-2);
+  border: 2px solid var(--brand);
+  color: var(--brand);
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 1000;
+  
+  &:hover {
+    background: var(--brand);
+    color: var(--surface-1);
+    transform: scale(1.1);
+  }
+  
+  &:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 4px;
+  }
+  
+  svg {
+    transition: transform 0.3s ease;
+  }
+  
+  @media (max-inline-size: 768px) {
+    top: 0.5rem;
+    right: 0.5rem;
+    inline-size: 40px;
+    block-size: 40px;
+    
+    svg {
+      inline-size: 16px;
+      block-size: 16px;
+    }
+  }
+}
