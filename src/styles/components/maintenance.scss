@@ -1,14 +1,14 @@
 // Maintenance page specific styles
 .maintenance-container {
-    display: flex; flex-flow: column;
-  text-align: center;
-  max-inline-size: 600px;
-  padding: 2rem;
-  margin: 0 auto;
-  
-  @media (max-inline-size: 768px) {
-    padding: 1rem;
-  }
+    display: flex; flex-direction: column;
+    text-align: center;
+    max-inline-size: 600px;       max-width: 600px; margin-inline: auto;
+    padding: 2rem;
+    margin: 0 auto;
+    
+    @media (max-inline-size: 768px) {
+        padding: 1rem;
+    }
 }
 
 .maintenance-icon {
@@ -96,7 +96,7 @@
   
   p {
     color: var(--text-2);
-    font-size: 1.25rem;
+    font-size: 1.3rem;
     margin-bottom: 1rem;
     
     &:last-child {
